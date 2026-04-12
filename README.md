@@ -16,6 +16,20 @@ Environment variables (prefix `FOCALBOARD_`):
 
 All `/api/v2` requests send `X-Requested-With: XMLHttpRequest` (required by the server).
 
+## Install
+
+From [PyPI](https://pypi.org/project/focalboard-mcp-server/) (after the first release is published):
+
+```bash
+pip install focalboard-mcp-server
+```
+
+From a clone:
+
+```bash
+pip install -e .
+```
+
 ## Run
 
 ```bash
@@ -45,6 +59,18 @@ Add to your MCP config (e.g. Cursor **Settings → MCP**):
   }
 }
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Publishing (maintainers)
+
+1. On [PyPI](https://pypi.org/), register the project and add a **Trusted Publisher** for GitHub (`fatherabraham-hms/focalboard_mcp_server`, workflow `publish-pypi.yml`). See [PyPI trusted publishers](https://docs.pypi.org/trusted-publishers/).
+2. Bump `version` in `pyproject.toml`, commit, push to `main`.
+3. Create a **GitHub Release** (tag the commit, e.g. `v0.1.0`). The **Publish to PyPI** workflow uploads the sdist/wheel.
+
+Until the first PyPI release exists, install with `pip install git+https://github.com/fatherabraham-hms/focalboard_mcp_server.git`.
 
 ## Development
 

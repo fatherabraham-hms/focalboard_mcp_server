@@ -1,0 +1,35 @@
+# Publishes to PyPI when you publish a GitHub Release.
+#
+# PyPI Trusted Publisher (OIDC, recommended): add publisher for this repo at
+# https://pypi.org/manage/account/publishing/ — workflow file: publish-pypi.yml
+# (leave "Environment name" empty unless you use a GitHub Environment).
+#
+# Alternative: store PYPI_API_TOKEN and add to the Publish step:
+#   with:
+#     password: ${{ secrets.PYPI_API_TOKEN }}
+
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build
+        run: pip install build
+      - name: Build
+        run: python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -7,7 +7,19 @@ name = "focalboard-mcp-server"
 version = "0.1.0"
 description = "MCP server for Mattermost Focalboard REST API (/api/v2)"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
+keywords = ["mcp", "focalboard", "mattermost", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = [
     "mcp>=1.0.0",
     "httpx>=0.27.0",
@@ -34,7 +46,7 @@ focalboard-mcp = "focalboard_mcp_server.__main__:main"
 packages = ["src/focalboard_mcp_server"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/focalboard_mcp_server", "README.md", "tests"]
+include = ["src/focalboard_mcp_server", "README.md", "LICENSE", "tests"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
